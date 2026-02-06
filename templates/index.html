@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca - Sistema de Gestión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Contenedor de Alertas -->
+    <div id="alertContainer" class="alert-container"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-icon">📚</span>
+                <h1>Biblioteca Digital</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="#" data-tab="estudiantes" class="nav-link active">Estudiantes</a></li>
+                <li><a href="#" data-tab="libros" class="nav-link">Libros</a></li>
+                <li><a href="#" data-tab="prestamos" class="nav-link">Préstamos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="container">
+        <!-- TAB: ESTUDIANTES -->
+        <div id="estudiantes" class="tab-content active">
+            <div class="tab-header">
+                <h2>👥 Gestión de Estudiantes</h2>
+                <button class="btn btn-primary" id="btnNuevoEstudiante">+ Nuevo Estudiante</button>
+            </div>
+
+            <!-- Formulario Estudiante -->
+            <div id="formEstudianteContainer" class="form-container hidden">
+                <h3>Registrar Nuevo Estudiante</h3>
+                <form id="formEstudiante" class="form">
+                    <div class="form-group">
+                        <label for="estNombre">Nombre *</label>
+                        <input type="text" id="estNombre" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="estCorreo">Correo *</label>
+                        <input type="email" id="estCorreo" placeholder="Ej: juan@example.com" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">Guardar</button>
+                        <button type="button" class="btn btn-secondary" id="btnCancelarEstudiante">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tabla Estudiantes -->
+            <div class="table-container">
+                <table id="tablaEstudiantes" class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Correo</th>
+                            <th>Fecha Registro</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyEstudiantes">
+                        <tr>
+                            <td colspan="5" class="text-center">Cargando estudiantes...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB: LIBROS -->
+        <div id="libros" class="tab-content">
+            <div class="tab-header">
+                <h2>📚 Gestión de Libros</h2>
+                <button class="btn btn-primary" id="btnNuevoLibro">+ Nuevo Libro</button>
+            </div>
+
+            <!-- Formulario Libro -->
+            <div id="formLibroContainer" class="form-container hidden">
+                <h3>Registrar Nuevo Libro</h3>
+                <form id="formLibro" class="form">
+                    <div class="form-group">
+                        <label for="libTitulo">Título *</label>
+                        <input type="text" id="libTitulo" placeholder="Ej: Clean Code" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="libAutor">Autor *</label>
+                        <input type="text" id="libAutor" placeholder="Ej: Robert Martin" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="libISBN">ISBN *</label>
+                        <input type="text" id="libISBN" placeholder="Ej: 978-0132350884" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">Guardar</button>
+                        <button type="button" class="btn btn-secondary" id="btnCancelarLibro">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tabla Libros -->
+            <div class="table-container">
+                <table id="tablaLibros" class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>ISBN</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyLibros">
+                        <tr>
+                            <td colspan="6" class="text-center">Cargando libros...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB: PRÉSTAMOS -->
+        <div id="prestamos" class="tab-content">
+            <div class="tab-header">
+                <h2>📋 Gestión de Préstamos</h2>
+                <button class="btn btn-primary" id="btnNuevoPrestamo">+ Nuevo Préstamo</button>
+            </div>
+
+            <!-- Formulario Préstamo -->
+            <div id="formPrestamoContainer" class="form-container hidden">
+                <h3>Realizar Préstamo</h3>
+                <form id="formPrestamo" class="form">
+                    <div class="form-group">
+                        <label for="preEstudiante">Estudiante *</label>
+                        <select id="preEstudiante" required>
+                            <option value="">-- Seleccionar estudiante --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preLibro">Libro *</label>
+                        <select id="preLibro" required>
+                            <option value="">-- Seleccionar libro disponible --</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">Prestar</button>
+                        <button type="button" class="btn btn-secondary" id="btnCancelarPrestamo">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tabla Préstamos -->
+            <div class="table-container">
+                <table id="tablaPrestamos" class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Estudiante</th>
+                            <th>Libro</th>
+                            <th>Fecha Préstamo</th>
+                            <th>Fecha Devolución</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyPrestamos">
+                        <tr>
+                            <td colspan="7" class="text-center">Cargando préstamos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Biblioteca Digital. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
