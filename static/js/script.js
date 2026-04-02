@@ -6,6 +6,59 @@ let estudiantes = [];
 let libros = [];
 let prestamos = [];
 
+// ======================== CONFIGURACIÓN DE ALERTAS ========================
+const Toast = Swal.mixin({
+    toast: true,
+    position: 'top-end',
+    showConfirmButton: false,
+    timer: 3000,
+    timerProgressBar: true,
+    didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer)
+        toast.addEventListener('mouseleave', Swal.resumeTimer)
+    }
+});
+
+// Funciones de alerta
+const Alert = {
+    success: (title, message) => {
+        Toast.fire({
+            icon: 'success',
+            title: title,
+            text: message,
+            background: '#10b981',
+            color: '#fff'
+        });
+    },
+    error: (title, message) => {
+        Toast.fire({
+            icon: 'error',
+            title: title,
+            text: message,
+            background: '#ef4444',
+            color: '#fff'
+        });
+    },
+    warning: (title, message) => {
+        Toast.fire({
+            icon: 'warning',
+            title: title,
+            text: message,
+            background: '#f59e0b',
+            color: '#fff'
+        });
+    },
+    info: (title, message) => {
+        Toast.fire({
+            icon: 'info',
+            title: title,
+            text: message,
+            background: '#06b6d4',
+            color: '#fff'
+        });
+    }
+};
+
 // ======================== INICIALIZACIÓN ========================
 document.addEventListener('DOMContentLoaded', () => {
     console.log('🚀 Aplicación iniciada');
@@ -145,7 +198,7 @@ function renderizarEstudiantes() {
                 <td>${fecha}</td>
                 <td>
                     <div class="table-actions">
-                        <button class="btn btn-danger" onclick="eliminarEstudiante(${est.id})">Eliminar</button>
+                        <button class="btn btn-danger" onclick="eliminarEstudiante(${est.id})"><i class="fas fa-trash"></i></button>
                     </div>
                 </td>
             </tr>
@@ -176,8 +229,8 @@ function renderizarLibros() {
 
     tbody.innerHTML = libros.map(lib => {
         const badge = lib.disponible 
-            ? '<span class="badge badge-success">✓ Disponible</span>'
-            : '<span class="badge badge-danger">✕ No disponible</span>';
+            ? '<span class="badge badge-success"><i class="fas fa-check"></i> Disponible</span>'
+            : '<span class="badge badge-danger"><i class="fas fa-times"></i> No disponible</span>';
         
         return `
             <tr>
@@ -188,7 +241,7 @@ function renderizarLibros() {
                 <td>${badge}</td>
                 <td>
                     <div class="table-actions">
-                        <button class="btn btn-danger" onclick="eliminarLibro(${lib.id})">Eliminar</button>
+                        <button class="btn btn-danger" onclick="eliminarLibro(${lib.id})"><i class="fas fa-trash"></i></button>
                     </div>
                 </td>
             </tr>
@@ -232,13 +285,13 @@ function renderizarPrestamos() {
         let btnAccion = '';
         
         if (!prest.activo) {
-            badge = '<span class="badge badge-info">Devuelto</span>';
+            badge = '<span class="badge badge-info"><i class="fas fa-check-circle"></i> Devuelto</span>';
         } else if (prest.vencido) {
-            badge = '<span class="badge badge-warning">⚠ Vencido</span>';
-            btnAccion = `<button class="btn btn-warning" onclick="devolverLibro(${prest.libro_id})">Devolver</button>`;
+            badge = '<span class="badge badge-warning"><i class="fas fa-exclamation-triangle"></i> Vencido</span>';
+            btnAccion = `<button class="btn btn-warning" onclick="devolverLibro(${prest.libro_id})"><i class="fas fa-undo"></i> Devolver</button>`;
         } else {
-            badge = '<span class="badge badge-success">Activo</span>';
-            btnAccion = `<button class="btn btn-success" onclick="devolverLibro(${prest.libro_id})">Devolver</button>`;
+            badge = '<span class="badge badge-success"><i class="fas fa-hourglass-half"></i> Activo</span>';
+            btnAccion = `<button class="btn btn-success" onclick="devolverLibro(${prest.libro_id})"><i class="fas fa-undo"></i> Devolver</button>`;
         }
 
         return `
@@ -296,7 +349,7 @@ async function guardarEstudiante(e) {
             throw new Error(data.error || 'Error al registrar estudiante');
         }
 
-        Alert.success('¡Éxito!', `${nombre} ha sido registrado correctamente`);
+        Alert.success('Éxito', `${nombre} ha sido registrado correctamente`);
         ocultarFormEstudiante();
         await cargarEstudiantes();
     } catch (error) {
@@ -306,7 +359,18 @@ async function guardarEstudiante(e) {
 }
 
 async function eliminarEstudiante(id) {
-    if (!confirm('¿Está seguro de que desea eliminar este estudiante?')) return;
+    const result = await Swal.fire({
+        title: 'Confirmar eliminación',
+        text: '¿Está seguro de que desea eliminar este estudiante?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#6B21A8',
+        cancelButtonColor: '#6b7280',
+        confirmButtonText: 'Sí, eliminar',
+        cancelButtonText: 'Cancelar'
+    });
+
+    if (!result.isConfirmed) return;
 
     try {
         const response = await fetch(`${API_BASE_URL}/estudiantes/${id}`, {
@@ -363,7 +427,7 @@ async function guardarLibro(e) {
             throw new Error(data.error || 'Error al registrar libro');
         }
 
-        Alert.success('¡Éxito!', `"${titulo}" ha sido registrado correctamente`);
+        Alert.success('Éxito', `"${titulo}" ha sido registrado correctamente`);
         ocultarFormLibro();
         await cargarLibros();
     } catch (error) {
@@ -373,7 +437,18 @@ async function guardarLibro(e) {
 }
 
 async function eliminarLibro(id) {
-    if (!confirm('¿Está seguro de que desea eliminar este libro?')) return;
+    const result = await Swal.fire({
+        title: 'Confirmar eliminación',
+        text: '¿Está seguro de que desea eliminar este libro?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#6B21A8',
+        cancelButtonColor: '#6b7280',
+        confirmButtonText: 'Sí, eliminar',
+        cancelButtonText: 'Cancelar'
+    });
+
+    if (!result.isConfirmed) return;
 
     try {
         const response = await fetch(`${API_BASE_URL}/libros/${id}`, {
@@ -435,7 +510,7 @@ async function guardarPrestamo(e) {
         const est = estudiantes.find(e => e.id === parseInt(estudiante_id));
         const lib = libros.find(l => l.id === parseInt(libro_id));
 
-        Alert.success('¡Éxito!', `Préstamo realizado a ${est.nombre}`);
+        Alert.success('Éxito', `Préstamo realizado a ${est.nombre}`);
         ocultarFormPrestamo();
         await cargarDatos();
     } catch (error) {
@@ -445,7 +520,18 @@ async function guardarPrestamo(e) {
 }
 
 async function devolverLibro(libroId) {
-    if (!confirm('¿Desea devolver este libro?')) return;
+    const result = await Swal.fire({
+        title: 'Confirmar devolución',
+        text: '¿Desea devolver este libro?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#6B21A8',
+        cancelButtonColor: '#6b7280',
+        confirmButtonText: 'Sí, devolver',
+        cancelButtonText: 'Cancelar'
+    });
+
+    if (!result.isConfirmed) return;
 
     try {
         const response = await fetch(`${API_BASE_URL}/prestamos/devolver`, {
@@ -463,7 +549,7 @@ async function devolverLibro(libroId) {
         }
 
         const lib = libros.find(l => l.id === libroId);
-        Alert.success('¡Éxito!', `"${lib.titulo}" ha sido devuelto correctamente`);
+        Alert.success('Éxito', `"${lib.titulo}" ha sido devuelto correctamente`);
         await cargarDatos();
     } catch (error) {
         console.error('Error:', error);

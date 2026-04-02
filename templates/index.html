@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biblioteca - Sistema de Gestión</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-    <!-- Contenedor de Alertas -->
-    <div id="alertContainer" class="alert-container"></div>
 
     <!-- Navbar -->
     <nav class="navbar">
         <div class="navbar-container">
             <div class="navbar-logo">
-                <span class="logo-icon">📚</span>
+                <i class="fas fa-book logo-icon"></i>
                 <h1>Biblioteca Digital</h1>
             </div>
             <ul class="navbar-menu">
@@ -30,8 +30,8 @@
         <!-- TAB: ESTUDIANTES -->
         <div id="estudiantes" class="tab-content active">
             <div class="tab-header">
-                <h2>👥 Gestión de Estudiantes</h2>
-                <button class="btn btn-primary" id="btnNuevoEstudiante">+ Nuevo Estudiante</button>
+                <h2><i class="fas fa-users"></i> Gestión de Estudiantes</h2>
+                <button class="btn btn-primary" id="btnNuevoEstudiante"><i class="fas fa-plus"></i> Nuevo Estudiante</button>
             </div>
 
             <!-- Formulario Estudiante -->
@@ -47,8 +47,8 @@
                         <input type="email" id="estCorreo" placeholder="Ej: juan@example.com" required>
                     </div>
                     <div class="form-actions">
-                        <button type="submit" class="btn btn-success">Guardar</button>
-                        <button type="button" class="btn btn-secondary" id="btnCancelarEstudiante">Cancelar</button>
+                        <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Guardar</button>
+                        <button type="button" class="btn btn-secondary" id="btnCancelarEstudiante"><i class="fas fa-times"></i> Cancelar</button>
                     </div>
                 </form>
             </div>
@@ -77,8 +77,8 @@
         <!-- TAB: LIBROS -->
         <div id="libros" class="tab-content">
             <div class="tab-header">
-                <h2>📚 Gestión de Libros</h2>
-                <button class="btn btn-primary" id="btnNuevoLibro">+ Nuevo Libro</button>
+                <h2><i class="fas fa-book-open"></i> Gestión de Libros</h2>
+                <button class="btn btn-primary" id="btnNuevoLibro"><i class="fas fa-plus"></i> Nuevo Libro</button>
             </div>
 
             <!-- Formulario Libro -->
@@ -98,8 +98,8 @@
                         <input type="text" id="libISBN" placeholder="Ej: 978-0132350884" required>
                     </div>
                     <div class="form-actions">
-                        <button type="submit" class="btn btn-success">Guardar</button>
-                        <button type="button" class="btn btn-secondary" id="btnCancelarLibro">Cancelar</button>
+                        <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Guardar</button>
+                        <button type="button" class="btn btn-secondary" id="btnCancelarLibro"><i class="fas fa-times"></i> Cancelar</button>
                     </div>
                 </form>
             </div>
@@ -129,8 +129,8 @@
         <!-- TAB: PRÉSTAMOS -->
         <div id="prestamos" class="tab-content">
             <div class="tab-header">
-                <h2>📋 Gestión de Préstamos</h2>
-                <button class="btn btn-primary" id="btnNuevoPrestamo">+ Nuevo Préstamo</button>
+                <h2><i class="fas fa-receipt"></i> Gestión de Préstamos</h2>
+                <button class="btn btn-primary" id="btnNuevoPrestamo"><i class="fas fa-plus"></i> Nuevo Préstamo</button>
             </div>
 
             <!-- Formulario Préstamo -->
@@ -150,8 +150,8 @@
                         </select>
                     </div>
                     <div class="form-actions">
-                        <button type="submit" class="btn btn-success">Prestar</button>
-                        <button type="button" class="btn btn-secondary" id="btnCancelarPrestamo">Cancelar</button>
+                        <button type="submit" class="btn btn-success"><i class="fas fa-check"></i> Prestar</button>
+                        <button type="button" class="btn btn-secondary" id="btnCancelarPrestamo"><i class="fas fa-times"></i> Cancelar</button>
                     </div>
                 </form>
             </div>
@@ -185,7 +185,7 @@
         <p>&copy; 2026 Biblioteca Digital. Todos los derechos reservados.</p>
     </footer>
 
-    <script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.all.min.js"></script>
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
